@@ -97,6 +97,7 @@ All three alarms are configured to send notifications through Amazon SNS.
 ```text
 linux-monitoring/
 ├── config/
+│   └── aws.env.example
 ├── docs/
 │   └── architecture.mmd
 ├── logs/
@@ -137,3 +138,24 @@ EC2, EBS, CloudWatch custom metrics and alarms, SNS and S3 may incur AWS charges
 ## Project Outcome
 
 Demonstrates practical integration of Linux administration, Bash automation, AWS IAM, CloudWatch monitoring, SNS notifications, scheduled execution and S3 archival.
+
+
+## Setup and Configuration
+
+Clone the repository and enter the project directory:
+
+`git clone https://github.com/abhijitchaudhari366/aws-linux-monitoring-s3-archive.git`
+`cd aws-linux-monitoring-s3-archive`
+
+Create your local configuration using the example file:
+
+`cp config/aws.env.example config/aws.env`
+
+Replace YOUR_BUCKET_NAME with your S3 bucket name in config/aws.env. The EC2 instance must have an IAM role with the required S3 permissions and AWS CLI installed.
+
+Run the monitoring pipeline:
+
+`chmod +x scripts/*.sh`
+`./scripts/run_monitoring_pipeline.sh`
+
+The actual config/aws.env file is excluded from Git. Never commit AWS credentials or private configuration.
