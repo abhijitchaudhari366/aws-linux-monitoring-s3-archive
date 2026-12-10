@@ -1,0 +1,26 @@
+flowchart TB
+    subgraph EC2["Amazon EC2 - Amazon Linux 2023"]
+        CRON["Cron Scheduler - Every 15 minutes"]
+        PIPE["Monitoring Pipeline"]
+        HC["Health Check Script - CPU, Memory, Disk, Inodes"]
+        LOGS["Local Reports and Logs"]
+        AGENT["CloudWatch Agent"]
+
+        CRON --> PIPE
+        PIPE --> HC
+        HC --> LOGS
+        PIPE --> LOGS
+    end
+
+    IAM["EC2 IAM Role - Temporary Credentials"]
+    CW["Amazon CloudWatch - Native CPU and Custom Memory/Disk Metrics"]
+    ALARM["CloudWatch Alarms - CPU, Memory, Root Disk"]
+    SNS["Amazon SNS - Email Notifications"]
+    S3["Amazon S3 - Reports and Logs Archive"]
+
+    IAM -. "Attached role" .-> EC2
+    EC2 -->|"Native CPU metric"| CW
+    AGENT -->|"Memory and disk metrics"| CW
+    PIPE -->|"AWS CLI S3 sync"| S3
+    CW --> ALARM
+    ALARM --> SNS

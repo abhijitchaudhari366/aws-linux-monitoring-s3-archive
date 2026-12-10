@@ -1,0 +1,19 @@
+# Generated reports and runtime logs
+reports/
+logs/
+*.log
+monitoring_pipeline.log
+s3_archive.log
+
+# AWS credentials and local configuration
+.aws/
+.env
+.env.*
+*.pem
+*.key
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+config/aws.env
